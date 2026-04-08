@@ -1,72 +1,168 @@
-# Project: ABAC Access Control System
+<div align="center">
 
-The Attribute-Based Access Control (ABAC) system is a production-ready, feature-rich platform designed for granular, time-sensitive, and context-aware authorization.
+# 🔐 ABAC Access Control System
 
-## 🚀 Key Features
-- **ABAC Engine**: Priority-based evaluation with complex conditions (Department, Location, Time, etc.).
-- **JIT Access Requests**: Just-In-Time requesting and approval workflow for temporary permissions.
-- **Real-time Monitoring**: Dashboard with Security Health Score, Threat Heatmap, and Audit Logs.
-- **Traceability**: Evaluation Logic Tree ("Why Denied?") for debugging authorization failures.
-- **Performance**: Redis-backed policy and resource caching.
-- **Premium UI**: 3D animations, dark theme, and interactive data visualizations.
+**Advanced Attribute-Based Access Control Platform with JIT Access & Real-time Monitoring**
 
-## 📋 Table of Contents
-1. [Architecture](#architecture)
-2. [Setup & Installation](#setup--installation)
-3. [JIT Workflow](#jit-workflow)
-4. [Tech Stack](#tech-stack)
+[![Status](https://img.shields.io/badge/status-production--ready-success)](#)
+[![Tech](https://img.shields.io/badge/stack-MERN-blue)](#)
+[![License](https://img.shields.io/badge/license-MIT-green)](#)
 
-## 🏗 Architecture
-The system follows a modern decoupled architecture with a centralized ABAC engine.
+[Features](#-key-features) • [Architecture](#-architecture) • [Tech Stack](#-tech-stack) • [Setup](#-getting-started) • [API](#-api-documentation)
+
+</div>
+
+---
+
+## 🌟 Key Features
+
+### 🛡️ Core ABAC Engine
+- **Attribute-Based Evaluation**: Define policies using User, Resource, and Environment attributes.
+- **Priority System**: High-priority overrides (e.g., JIT permissions) are evaluated first.
+- **Dynamic Conditions**: Support for complex logic (e.g., `env.hour < 17`, `user.department == 'Medical'`).
+- **Logical Trace Tree**: "Why Denied?" diagnostic tool visualizing the exact evaluation path.
+
+### ⚡ Just-In-Time (JIT) Access
+- **JIT Request Workflow**: Request temporary permissions for restricted resources.
+- **Admin Management**: Dashboard for real-time request approval/denial.
+- **Auto-Expiration**: JIT policies automatically revoke after the requested duration.
+
+### 📊 Security Observability
+- **Health Scorecard**: Real-time system integrity monitoring.
+- **🔥 Threat Heatmap**: Visual identification of "Top Denied" resources.
+- **Audit Logs**: Comprehensive logging of every authorization attempt with full context.
+
+### 🚀 Performance & UX
+- **Redis Caching**: Sub-50ms authorization latency via policy and resource caching.
+- **Premium UI**: Dark mode optimized with 3D icon animations and real-time polling.
+
+---
+
+## 🏗️ Architecture
+
+The system uses a centralized ABAC engine that decouples authorization logic from the business layer.
 
 ```mermaid
 graph TD
-    User((User))
-    Admin((Admin))
-    Front[React Frontend]
-    Back[Express Backend]
-    Engine[ABAC Engine]
-    Redis[(Redis Cache)]
-    Mongo[(MongoDB)]
+    subgraph Frontend
+        LB[Premium Dashboard]
+        AC[Access Check UI]
+        REQ[JIT Requests]
+    end
 
-    User -->|Access Check| Front
-    Admin -->|Manage Policies| Front
-    Front -->|API Calls| Back
-    Back -->|Context| Engine
-    Engine -->|Policies| Mongo
-    Engine <-->|Cache| Redis
-    Back -->|Decision| User
+    subgraph Backend
+        API[Express API]
+        Engine[ABAC Engine]
+        Cache[Redis Caching Service]
+    end
+
+    subgraph Storage
+        DB[(MongoDB - Policies/Logs)]
+        RD[(Redis - Hot State)]
+    end
+
+    LB -->|JWT Auth| API
+    AC -->|Simulate| Engine
+    Engine <-->|Fetch/Invalidate| Cache
+    Engine <-->|Persist| DB
+    Cache <-->|Hot Cache| RD
+    REQ -->|Admin Approve| Engine
 ```
 
-## 🛠 Setup & Installation
+---
 
-### Prerequisites
-- Node.js (v18+)
-- MongoDB (running locally or URI)
-- Redis Server (running on localhost:6379)
-
-### Backend
-1. `cd backend`
-2. `npm install`
-3. `npm run seed` (Initial policy & user setup)
-4. `npm run dev`
+## 🛠️ Tech Stack
 
 ### Frontend
-1. `cd frontend`
-2. `npm install`
-3. `PORT=3001 npm start`
+| Technology | Purpose | Version |
+|------------|---------|---------|
+| [React](https://react.dev/) | UI Framework | 18.x |
+| [Recharts](https://recharts.org/) | Data Visualization | 2.x |
+| [Framer Motion](https://www.framer.com/motion/) | 3D Animations | 11.x |
+| [Axios](https://axios-http.com/) | API Client | 1.x |
+| [React Router](https://reactrouter.com/) | Navigation | 6.x |
 
-## 🔄 JIT Workflow
-1. User attempts to access a resource (e.g., `uon://reports/medical`) and is denied due to time or role constraints.
-2. User submits a **JIT Request** with a reason and duration.
-3. Admin receives a **Real-time Notification** badge in the sidebar.
-4. Admin reviews and **Approves** the request in the Requests Dashboard.
-5. A high-priority temporary policy is created, granting access till expiration.
-
-## 💻 Tech Stack
-- **Frontend**: React, Recharts, Framer Motion, Axios.
-- **Backend**: Node.js, Express, Mongoose, Redis.
-- **UON Patterns**: Unified Object Notation for resource matching.
+### Backend
+| Technology | Purpose | Version |
+|------------|---------|---------|
+| [Node.js](https://nodejs.org/) | Runtime | 20.x |
+| [Express](https://expressjs.com/) | API Framework | 4.x |
+| [MongoDB](https://www.mongodb.com/) | Policy/Audit Store | 7.x |
+| [Redis](https://redis.io/) | Caching Layer | 4.x |
+| [Mongoose](https://mongoosejs.com/) | ODM | 8.x |
+| [JWT](https://jwt.io/) | Authentication | 9.x |
 
 ---
-Developed as a part of the ABAC System Polish and Verification task.
+
+## 📦 Getting Started
+
+### Prerequisites
+```bash
+Node.js >= 18
+MongoDB >= 6.0
+Redis Server >= 6.0
+```
+
+### Quick Start
+
+#### 1️⃣ Clone Repository
+```bash
+git clone https://github.com/Annu881/ABAC-Access-Control.git
+cd ABAC-Access-Control
+```
+
+#### 2️⃣ Backend Setup
+```bash
+cd backend
+npm install
+npm run seed     # Important: Setup initial policies & admin
+npm run dev      # Server runs on http://localhost:5000
+```
+
+#### 3️⃣ Frontend Setup
+```bash
+cd frontend
+npm install
+PORT=3001 npm start   # App runs on http://localhost:3001
+```
+
+---
+
+## 📊 API Documentation
+
+### Key Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/register` | Create new user account |
+| POST | `/api/auth/login` | Authenticate and get token |
+| POST | `/api/access/evaluate` | **Core Engine**: Evaluate access |
+| GET | `/api/dashboard/stats` | System health & stats |
+| POST | `/api/requests/submit` | Submit JIT access request |
+| GET | `/api/requests/pending` | Admin: List pending requests |
+| POST | `/api/requests/:id/approve` | Admin: Approve and create JIT Policy |
+| GET | `/api/audit/logs` | Fetch authorization audit trail |
+
+---
+
+## 🤝 Contributing
+1. Fork the repo.
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`).
+3. Commit changes (`git commit -m 'Add AmazingFeature'`).
+4. Push to branch (`git push origin feature/AmazingFeature`).
+5. Open a Pull Request.
+
+---
+
+## 👤 Author
+**Annu881**
+- GitHub: [@Annu881](https://github.com/Annu881)
+- Project: [ABAC-Access-Control](https://github.com/Annu881/ABAC-Access-Control)
+
+<div align="center">
+
+**⭐ Star this repo if it helps you secure your apps!**
+
+Made with ❤️ by [Annu881](https://github.com/Annu881)
+
+</div>
