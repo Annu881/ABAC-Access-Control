@@ -8,9 +8,19 @@
 [![Tech](https://img.shields.io/badge/stack-MERN-blue)](#)
 [![License](https://img.shields.io/badge/license-MIT-green)](#)
 
-[Features](#-key-features) • [Architecture](#-architecture) • [Tech Stack](#-tech-stack) • [Setup](#-getting-started) • [API](#-api-documentation)
+[Features](#-key-features) • [Architecture](#-architecture) • [Live Demo](#-live-deployment) • [Tech Stack](#-tech-stack) • [Setup](#-getting-started) • [API](#-api-documentation)
 
 </div>
+
+---
+
+## 🚀 Live Deployment
+
+| Service | Platform | URL | Status |
+| :--- | :--- | :--- | :--- |
+| **Frontend** | Vercel | [abac-access-control.vercel.app](https://abac-access-control.vercel.app) | ![Status](https://img.shields.io/badge/status-live-success) |
+| **Backend API** | Render | [abac-access-control.onrender.com](https://abac-access-control.onrender.com) | ![Status](https://img.shields.io/badge/status-live-success) |
+| **Health Check** | Render | [/api](https://abac-access-control.onrender.com/api) | ![Status](https://img.shields.io/badge/status-healthy-success) |
 
 ---
 
